@@ -100,7 +100,7 @@ php -S localhost:8000 -t public
 
 6. Acesse `http://localhost:8000`.
 
-**Dados de demonstração (opcional)** — cria contratantes, prestadores e serviços ao redor da Av. Paulista (São Paulo):
+**Dados de demonstração (opcional)** — cria contratantes, prestadores e serviços em Montes Claros/MG (concentrados no bairro Carmelo e arredores):
 
 ```bash
 php database/seeds/demo.php            # cria as contas
