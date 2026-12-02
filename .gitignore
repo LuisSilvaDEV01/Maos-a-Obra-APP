@@ -1,0 +1,11 @@
+# Segredos locais (chave do Google Maps etc.)
+/config/config.local.php
+
+# Documentos enviados pelos prestadores
+/storage/documentos/*
+!/storage/documentos/.gitignore
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+*.log

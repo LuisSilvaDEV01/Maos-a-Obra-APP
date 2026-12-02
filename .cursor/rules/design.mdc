@@ -1,0 +1,131 @@
+---
+description: Identidade visual e regras de design do Mãos à Obra (azul elétrico + âmbar)
+alwaysApply: true
+---
+
+# Design — Mãos à Obra
+
+## Produto
+
+- Marketplace que conecta **clientes** a **prestadores** (pedreiro, eletricista, encanador etc.).
+- Referência de usabilidade: iFood/Uber (direto, confiança, urgência) — **identidade própria azul + âmbar**, não laranja-iFood.
+- Integração visual obrigatória: **Google Maps** (busca por proximidade, pins de prestadores).
+
+## Marca
+
+- **Nome oficial:** **Mãos à Obra** (plural, com crase). Nunca "Mão na Obra". Quem presta serviço é "um Mãos à Obra" (ex.: "Quero Ser um Mãos à Obra").
+- **Logo:** pin de mapa azul com martelo + chave e seta âmbar. Folha original em `assets/brand/logo-sheet.jpg`.
+- **Arquivos em uso** (`public/assets/img/`): `logo.png` (colorida, fundo transparente), `logo-white.png` (para tema escuro), `logo-icon.png`, `favicon.png`. Recortados do JPG — substituir por SVG/PNG de alta resolução quando existir.
+- Usar a versão certa por fundo: colorida em fundo claro, branca em fundo escuro/azul/âmbar (no HTML: `.logo-light` / `.logo-dark`). Nunca esticar, recolorir ou aplicar sombra.
+- **Tom:** informal, direto, objetivo; frases curtas, sem jargão.
+
+### Slogans
+
+- **Principal:** "O profissional certo, na hora em que a obra pede."
+- Rapidez: "Chamou, chegou, resolveu."
+- Confiança: "Mão de obra qualificada na palma da mão."
+- Usar o principal na home; os outros em seções/campanhas, sem misturar vários no mesmo bloco.
+
+## Cores (tokens)
+
+| Token | Light | Dark | Uso |
+|-------|-------|------|-----|
+| `--primary` | `#0F4C81` (hover/ativo) / `#1D6FD8` | `#1D6FD8` | Botões principais, cabeçalhos, ícones de destaque |
+| `--accent` | `#F59E0B` / `#EA580C` | idem | Badges de status, "Chamar agora", urgência |
+| `--bg` | `#F8FAFC` | `#0B1120` | Fundo de telas |
+| `--surface` | `#FFFFFF` | `#111827` | Cards, painéis |
+| `--text` | `#0F172A` | `#F1F5F9` | Títulos e texto |
+| `--success` | `#10B981` | `#10B981` | Disponível/online, serviço concluído |
+
+- **Light é o padrão**; dark mode suportado (toggle ou `prefers-color-scheme`), com seções escuras de destaque permitidas.
+- Azul = ação principal e confiança. Âmbar/laranja = urgência e status — **nunca** como botão primário padrão.
+- Contraste: texto sobre âmbar `#F59E0B` deve ser escuro (`--text`); branco só sobre `#EA580C` em texto grande/bold. Texto branco sobre azul ok.
+- Evitar: roxo, glow neon, glassmorphism pesado, gradientes chamativos. Fundo da logo (cinza gelo + hexágonos sutis) pode inspirar textura leve.
+
+## Tipografia
+
+- **Títulos e marca:** Plus Jakarta Sans (alternativa Montserrat), Bold/SemiBold.
+- **Corpo e UI:** Inter (alternativa Roboto).
+- **Números** (preço, nota "4.9 ★", distância "2,4 km", orçamento): `font-variant-numeric: tabular-nums` (`.tabular-nums` no Tailwind).
+- Hierarquia: marca > H1 > subtítulo > CTA.
+
+## Hero da home (modelo aprovado)
+
+- **Badge:** "● Disponível agora para clientes e profissionais" (ponto `--success`).
+- **H1:** Precisou de pedreiro, eletricista ou encanador? Resolva em minutos.
+- **Subtítulo:** Conectamos você a profissionais de serviços gerais e construção avaliados perto de você e ajudamos prestadores de serviço a conseguirem novos jobs todos os dias.
+- **CTA primário** (azul sólido): **Quero Contratar um Mãos à Obra** → `cadastro.php?tipo=cliente`
+- **CTA secundário** (outline azul): **Quero Ser um Mãos à Obra** → `cadastro.php?tipo=prestador`
+- **Visual ao lado:** mockup de celular com mapa de profissionais próximos, filtro por categoria e card com avaliação, distância e estimativa.
+- Composição em duas colunas (texto à esquerda, mockup à direita); mobile empilha com texto primeiro.
+- Exceção consciente às regras gerais: badge e mockup são permitidos **só aqui**; sem outros chips/stickers soltos.
+
+## MVP — fase atual: fluxo do VISITANTE
+
+- Entregue: **home** (hero + chamada final com o slogan) e **cadastro** (`cadastro.php`), com seletor cliente/prestador na própria página.
+- **Cadastro em etapas** (stepper): cliente = Dados → Localização; prestador = Dados → Documento (PDF) → Localização. Uma única requisição AJAX (multipart) no final.
+- **Confiança (regras de validação, valem no navegador e no servidor):**
+  - Senha: 8+ caracteres, 1 maiúscula, 1 minúscula, 1 especial (checklist ao vivo).
+  - E-mail: formato + domínio com servidor de e-mail (DNS). Celular: 11 dígitos, DDD existente, 9º dígito; e-mail e celular únicos.
+  - Documento (só prestador): PDF, até 5 MB, conferido por MIME + assinatura `%PDF-`; conteúdo **não** é analisado (status `pendente`). Fica em `storage/documentos/`, fora de `public/`.
+  - Localização (todos): digitada (CEP via ViaCEP, preenche rua/bairro/cidade/UF) **ou** "Usar minha localização" (GPS do navegador + geocodificação reversa). Servidor confere CEP × cidade/UF e acha a rua no mapa (Nominatim/OSM); se vier do GPS, coordenadas precisam estar a até 30 km do endereço.
+- Depois do cadastro a pessoa **já fica logada e vai para a Home** (`home.php`). Também existe `login.php` e `logout.php` (POST + CSRF).
+- Uma seção = um propósito + um título + uma frase curta. Sem dashboard genérico.
+- Mockup do celular no hero é ilustração em HTML/CSS (dados fictícios); o mapa real fica na Home logada.
+
+## Área logada — REGRA: toda página tem DUAS versões
+
+- **Regra permanente:** toda página logada existe em duas versões — `views/cliente/<pagina>.php` (**Contratante**) e `views/prestador/<pagina>.php` (**Prestador**). Nunca criar uma página logada com uma versão só. O `App\Core\Pagina::renderizar()` escolhe a view pelo tipo do usuário; a URL é a mesma (`home.php`, `perfil.php`, `historico.php`, `pagamentos.php`).
+- Em tela o tipo `cliente` se chama **Contratante**; o outro é **Prestador**. Cada versão tem texto, rótulos de menu e conteúdo próprios (ex.: "Encontrar profissional / Meus pedidos / Pagamentos" × "Meu painel / Serviços prestados / Cartões").
+- Distinção visual por papel (sem trocar a identidade): `body[data-papel]` define `--mo-role` — Contratante = azul, Prestador = laranja `#EA580C` (âmbar `#F59E0B` no tema escuro). Badge de papel no topo (Prestador = âmbar com texto escuro). Usa `--mo-role` em aba ativa, foco de input, pins, distância e destaques.
+- Peças repetidas ficam em `views/partials/` (`nav-app`, `home-mapa`, `servicos-lista`, `cartoes`, `campos-endereco`); o que muda por papel fica na view do papel.
+- **Páginas atuais:**
+  - **Home** — saudação, mapa **Google Maps** + lista de proximidade (AJAX/JSON, raio 5–100 km; Contratante vê **prestadores** e filtra por ofício; Prestador vê **contratantes**), atalhos para Perfil / Histórico / Pagamentos, últimos serviços. Prestador também vê situação do documento e um bloco "Novos pedidos" (esboço). **Esboço: o conteúdo definitivo de cada Home ainda será definido.**
+  - **Perfil** — editar nome, celular e endereço (revalida CEP + mapa só se mudou). Prestador também edita ofício e "sobre mim" (até 300). E-mail não muda por aqui.
+  - **Histórico** — últimos serviços contratados (Contratante) ou prestados (Prestador).
+  - **Pagamentos / Cartões** — cadastrar cartão de crédito ou débito (até 5, um principal).
+- **Privacidade da proximidade:** o centro da busca é sempre o endereço de quem pergunta (servidor); nomes abreviados ("Carlos B."); distância arredondada; pins "encaixados" numa grade de ~330 m. Nunca expor e-mail, celular ou endereço exato de outra pessoa.
+- **Cartões:** nunca guardar número completo nem CVV (nem pedir CVV). O navegador confere bandeira + Luhn e envia só bandeira, 4 últimos dígitos, titular e validade; campos do número não têm `name`. Gateway de pagamento real ainda não existe (`cartoes.token_gateway` reservado).
+- **Mapa:** chave em `config/config.local.php` (fora do Git; `config.local.example.php` mostra o formato) ou variável `MAO_GOOGLE_MAPS_KEY`. Sem chave, ou se o Google recusar (`gm_authFailure`), aparece um aviso no lugar do mapa e **a lista continua funcionando**. Pins: alvo na cor do papel (azul/laranja), "você" em `--text`.
+- Dados de demonstração: `php database/seeds/demo.php` (senha `Demo@1234`, domínio `@demo.maosaobra.test`); `--limpar` apaga.
+
+## Componentes
+
+- Botão primário: azul sólido, cantos médios (`rounded-lg`, não pill em tudo).
+- Botão secundário: outline azul ou ghost escuro. "Chamar agora": âmbar, uso pontual.
+- Inputs: borda suave, foco com ring azul.
+- Card de prestador: foto/avatar (com placeholder), ofício, nota, distância, estimativa, status (verde = disponível).
+- Mapa: área generosa; pins azuis da marca, destaque âmbar no selecionado.
+- Cards só onde há interação (lista, formulário).
+
+## Imagens
+
+- Marca/hero/ilustrações: arte oficial (Gemini/Nano) importada para `assets/brand/`.
+- Anúncios e perfil do prestador: foto enviada pelo usuário; sempre prever placeholder.
+- Não misturar arte de marca com fotos amadoras no mesmo bloco sem hierarquia.
+
+## Motion
+
+- 2–3 movimentos: entrada do hero, hover em CTA/card, pin do mapa no mockup.
+- Respeitar `prefers-reduced-motion`. Sem parallax exagerado.
+
+## Stack (decidida)
+
+- **Front:** Bootstrap 5.3 (CDN) + `public/assets/css/app.css` com os tokens; jQuery 3.7 + AJAX/JSON nas interações.
+- **Back:** PHP 8 orientado a objetos, sem framework (`src/Core`, `Models`, `Controllers`, `Services`), PDO + prepared statements.
+- **Banco:** MySQL (`database/schema.sql`, base `maos_a_obra`; alterações em `database/migracoes/`). Tabelas: `usuarios`, `categorias`, `prestadores` (+ `sobre`), `enderecos`, `documentos`, `servicos`, `cartoes`.
+- **APIs externas:** ViaCEP (CEP) e Nominatim/OpenStreetMap (geocodificação; máx. 1 req/s, User-Agent em `config/config.php`) não precisam de chave. **Google Maps JavaScript API** precisa de chave (ver "Mapa" acima).
+- **Sessão/login:** `Core\Sessao` (cookie httponly, SameSite Lax), `Core\Auth` (id na sessão; `session_regenerate_id` ao entrar; `exigir()` para páginas, `exigirApi()` → 401 JSON para APIs; visitante logado é redirecionado à Home). Login com freio simples de tentativas (5 erros = 60 s, por sessão).
+- **Estrutura:** `public/` (páginas e `api/*.php` que respondem JSON), `views/` (HTML; logadas em `views/cliente/` e `views/prestador/`), `src/` (classes), `config/` (`config.local.php` = segredos, fora do Git), `database/`, `storage/` (uploads privados, nunca versionar).
+- JS: `comum.js` (máscaras, erros, CEP/GPS, CSRF no header `X-CSRF-Token`) + um arquivo por página (`cadastro`, `login`, `home`, `perfil`, `pagamentos`).
+- Toda mensagem de erro ao usuário em linguagem simples; validar no navegador **e** no servidor; POST protegido por token CSRF.
+
+## Não fazer
+
+- Dashboard genérico na home.
+- Criar página logada com uma versão só (sempre `cliente` **e** `prestador`).
+- Guardar número completo de cartão ou CVV; expor dados pessoais exatos de outros usuários.
+- Voltar ao laranja iFood como cor primária, ou usar roxo.
+- Misturar mais de um slogan no mesmo bloco.
+- Texto branco sobre âmbar claro.
+- Tratar foto de anúncio como arte oficial da marca.
