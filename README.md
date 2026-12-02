@@ -107,7 +107,27 @@ php database/seeds/demo.php            # cria as contas
 php database/seeds/demo.php --limpar   # apaga tudo que o script criou
 ```
 
-Todas as contas usam a senha `Demo@1234`. Exemplos: `cliente@demo.maosaobra.test` (Contratante) e `pedreiro@demo.maosaobra.test` (Prestador).
+**Contas de demonstração** — todas usam a senha `Demo@1234`:
+
+| Tipo | Login (e-mail) | Nome | Ofício | Bairro |
+|------|----------------|------|--------|--------|
+| Contratante | `cliente@demo.maosaobra.test` | Ana Paula Ribeiro | — | Vila Real |
+| Contratante | `cliente2@demo.maosaobra.test` | Marcos Vinícius Teixeira | — | Carmelo |
+| Contratante | `cliente3@demo.maosaobra.test` | Juliana Alves | — | Santa Laura |
+| Contratante | `cliente4@demo.maosaobra.test` | Roberto Figueiredo | — | Centro |
+| Prestador | `pedreiro@demo.maosaobra.test` | Carlos Eduardo Pereira | Pedreiro | Santa Laura |
+| Prestador | `eletricista@demo.maosaobra.test` | Wanderson Lima | Eletricista | Carmelo |
+| Prestador | `encanadora@demo.maosaobra.test` | Rita de Cássia Barbosa | Encanador | Monte Carmelo |
+| Prestador | `pintor@demo.maosaobra.test` | Edmilson Gomes | Pintor | Guarujá |
+| Prestador | `marceneiro@demo.maosaobra.test` | Sebastião Rocha | Marceneiro | Esplanada do Aeroporto |
+| Prestador | `gesseiro@demo.maosaobra.test` | Fabrício Mendes | Gesseiro | Carmelo |
+| Prestador | `serralheiro@demo.maosaobra.test` | Adriano Cardoso | Serralheiro | Ipiranga |
+| Prestador | `diarista@demo.maosaobra.test` | Luciana Prado | Diarista | Esplanada do Aeroporto |
+| Prestador | `telhadista@demo.maosaobra.test` | Josué Antunes | Telhadista | Guarujá |
+| Prestador | `pedreiro2@demo.maosaobra.test` | Paulo Henrique Souza | Pedreiro | Vila Real |
+| Prestador | `azulejista@demo.maosaobra.test` | Cláudia Neves | Azulejista | Monte Alegre |
+| Prestador | `jardineiro@demo.maosaobra.test` | Anderson Souto | Jardineiro | Centro |
+| Prestador | `eletricista2@demo.maosaobra.test` | Gilmar Santos | Eletricista | Centro |
 
 ## Estrutura do projeto
 
